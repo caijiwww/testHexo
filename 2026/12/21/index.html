@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.2.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/testHexo/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/testHexo/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/testHexo/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/testHexo/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/testHexo/css/main.css">
+
+
+<link rel="stylesheet" href="/testHexo/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"caijiwww.github.io","root":"/testHexo/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="跨境独立站越来越常遇到同一个问题：客户手里有 USDT，却只能走信用卡或本地转账。WordPress USDT收款插件把 USDT 支付直接接进你的 WordPress 站点，让买家在熟悉的结账流程里完成付款，订单与金额自动留痕，减少客服反复确认收款的沟通成本。 WordPress 站点为什么要加 USDT 收款  覆盖全球买家：USDT 用户群体大，海外客户不必为了付款去办信用卡或换汇。 减少拒">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WordPress USDT收款插件｜WordPress&#x2F;USDT支付网关快速接入方案">
+<meta property="og:url" content="https://caijiwww.github.io/testHexo/2026/12/21/index.html">
+<meta property="og:site_name" content="外贸商品采集系统">
+<meta property="og:description" content="跨境独立站越来越常遇到同一个问题：客户手里有 USDT，却只能走信用卡或本地转账。WordPress USDT收款插件把 USDT 支付直接接进你的 WordPress 站点，让买家在熟悉的结账流程里完成付款，订单与金额自动留痕，减少客服反复确认收款的沟通成本。 WordPress 站点为什么要加 USDT 收款  覆盖全球买家：USDT 用户群体大，海外客户不必为了付款去办信用卡或换汇。 减少拒">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-08T16:37:51.586Z">
+<meta property="article:modified_time" content="2026-12-08T16:37:51.586Z">
+<meta property="article:author" content="jack wang">
+<meta property="article:tag" content="外贸商品采集,外贸商品采集系统,商品采集系统">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://caijiwww.github.io/testHexo/2026/12/21/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>WordPress USDT收款插件｜WordPress/USDT支付网关快速接入方案 | 外贸商品采集系统</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/testHexo/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">外贸商品采集系统</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">专业采集任意自建站和平台的产品,并且导入到你的自建站/Saas平台</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/testHexo/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/testHexo/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://caijiwww.github.io/testHexo/2026/12/21/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/testHexo/images/avatar.gif">
+      <meta itemprop="name" content="jack wang">
+      <meta itemprop="description" content="这是一款外贸商品采集系统,可以实现采集任意自建站和平台的产品,并且导入到你的自建站/Saas平台">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="外贸商品采集系统">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          WordPress USDT收款插件｜WordPress/USDT支付网关快速接入方案
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-12-09 00:37:51" itemprop="dateCreated datePublished" datetime="2026-12-09T00:37:51+08:00">2026-12-09</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>跨境独立站越来越常遇到同一个问题：客户手里有 USDT，却只能走信用卡或本地转账。WordPress USDT收款插件把 USDT 支付直接接进你的 WordPress 站点，让买家在熟悉的结账流程里完成付款，订单与金额自动留痕，减少客服反复确认收款的沟通成本。</p>
+<h2>WordPress 站点为什么要加 USDT 收款</h2>
+<ul>
+<li><strong>覆盖全球买家：</strong>USDT 用户群体大，海外客户不必为了付款去办信用卡或换汇。</li>
+<li><strong>减少拒付与冻结：</strong>链上转账不经过卡组织的拒付流程，对高风控行业更友好。</li>
+<li><strong>到账路径更短：</strong>常用 TRC20 网络手续费低、确认快，适合小额高频订单。</li>
+<li><strong>提升转化率：</strong>在结账页直接显示 USDT 选项，客户不用跳到站外付款再回来。</li>
+</ul>
+<h2>插件核心功能</h2>
+<ul>
+<li>在 WordPress / WooCommerce 结账流程嵌入 USDT 支付入口，按站点版本配置。</li>
+<li>订单与收款地址一一对应，后台可查看订单号、金额、链类型与交易状态。</li>
+<li>按链与金额规则确认到账，减少人工核对、重复入账与漏单。</li>
+<li>支付结果驱动订单状态更新，可配合邮件通知、会员权限或数字商品发货。</li>
+<li>不改动主题核心文件，主题升级后仍可继续使用；回调带校验，防止伪造通知。</li>
+</ul>
+<h2>适用场景</h2>
+<p>外贸独立站、数字商品与教程售卖、会员充值、跨境服务预约、批量采购订金。无论你是个体卖家还是团队运营，都可以用同一套 USDT 收款流程接待全球客户。</p>
+<h2>接入流程</h2>
+<ol>
+<li>备份站点与数据库，确认 WordPress 版本及是否启用 WooCommerce。</li>
+<li>安装并启用插件，填写 USDT 收款地址、需要支持的链与确认规则。</li>
+<li>用一笔小额订单完整测试：生成地址 → 转账 → 后台确认 → 订单状态更新。</li>
+<li>测试通过后开启线上入口，并设置最低确认数、超时时间和客服通知方式。</li>
+</ol>
+<h2>常见问题</h2>
+<p><strong>Q：买家需要安装钱包吗？</strong>需要。买家从自己的 USDT 钱包转账即可，站点后台负责识别订单与到账。</p>
+<p><strong>Q：支持 TRC20 / ERC20 吗？</strong>常见配置支持按链分别开关，具体以你部署的版本与钱包所支持的链为准。</p>
+<p><strong>Q：退款怎么处理？</strong>后台保留完整交易记录，退款按你的客服流程原路退回，并可在订单备注中登记。</p>
+<h2>获取演示与报价</h2>
+<p>提供你的 WordPress 版本、是否使用 WooCommerce、计划支持的 USDT 链和大致月交易量，我们可以安排演示站、给出授权报价，并协助完成第一笔测试订单。</p><p><strong>联系购买方式</strong>：QQ:20489800 微信:business888918</p>
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/testHexo/2026/12/22/" rel="prev" title="Zen Cart USDT收款插件｜外贸老站也能接入加密货币支付">
+      <i class="fa fa-chevron-left"></i> Zen Cart USDT收款插件｜外贸老站也能接入加密货币支付
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">1.</span> <span class="nav-text">WordPress 站点为什么要加 USDT 收款</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">2.</span> <span class="nav-text">插件核心功能</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">3.</span> <span class="nav-text">适用场景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">4.</span> <span class="nav-text">接入流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">5.</span> <span class="nav-text">常见问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">6.</span> <span class="nav-text">获取演示与报价</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">jack wang</p>
+  <div class="site-description" itemprop="description">这是一款外贸商品采集系统,可以实现采集任意自建站和平台的产品,并且导入到你的自建站/Saas平台</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/testHexo/archives/">
+        
+          <span class="site-state-item-count">6</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">jack wang</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/testHexo/lib/anime.min.js"></script>
+  <script src="/testHexo/lib/velocity/velocity.min.js"></script>
+  <script src="/testHexo/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/testHexo/js/utils.js"></script>
+
+<script src="/testHexo/js/motion.js"></script>
+
+
+<script src="/testHexo/js/schemes/muse.js"></script>
+
+
+<script src="/testHexo/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

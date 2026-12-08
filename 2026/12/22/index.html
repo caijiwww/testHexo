@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.2.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/testHexo/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/testHexo/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/testHexo/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/testHexo/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/testHexo/css/main.css">
+
+
+<link rel="stylesheet" href="/testHexo/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"caijiwww.github.io","root":"/testHexo/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="很多 Zen Cart 站点运行多年、商品与会员数据都沉淀在数据库里，却因为支付网关老旧而无法承接 USDT 付款。Zen Cart USDT收款插件在不推翻原有架构的前提下，为结账页增加一条加密货币支付通道，让老站继续接新客户。 Zen Cart 接入 USDT 的现实价值  保住历史数据：不用迁移到新商城系统，商品、会员、订单编号规则继续沿用。 接通海外客户：支持 USDT 的买家可以直接完成">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zen Cart USDT收款插件｜外贸老站也能接入加密货币支付">
+<meta property="og:url" content="https://caijiwww.github.io/testHexo/2026/12/22/index.html">
+<meta property="og:site_name" content="外贸商品采集系统">
+<meta property="og:description" content="很多 Zen Cart 站点运行多年、商品与会员数据都沉淀在数据库里，却因为支付网关老旧而无法承接 USDT 付款。Zen Cart USDT收款插件在不推翻原有架构的前提下，为结账页增加一条加密货币支付通道，让老站继续接新客户。 Zen Cart 接入 USDT 的现实价值  保住历史数据：不用迁移到新商城系统，商品、会员、订单编号规则继续沿用。 接通海外客户：支持 USDT 的买家可以直接完成">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-08T16:37:48.874Z">
+<meta property="article:modified_time" content="2026-12-08T16:37:48.875Z">
+<meta property="article:author" content="jack wang">
+<meta property="article:tag" content="外贸商品采集,外贸商品采集系统,商品采集系统">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://caijiwww.github.io/testHexo/2026/12/22/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>Zen Cart USDT收款插件｜外贸老站也能接入加密货币支付 | 外贸商品采集系统</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/testHexo/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">外贸商品采集系统</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">专业采集任意自建站和平台的产品,并且导入到你的自建站/Saas平台</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/testHexo/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/testHexo/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://caijiwww.github.io/testHexo/2026/12/22/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/testHexo/images/avatar.gif">
+      <meta itemprop="name" content="jack wang">
+      <meta itemprop="description" content="这是一款外贸商品采集系统,可以实现采集任意自建站和平台的产品,并且导入到你的自建站/Saas平台">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="外贸商品采集系统">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Zen Cart USDT收款插件｜外贸老站也能接入加密货币支付
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-12-09 00:37:48" itemprop="dateCreated datePublished" datetime="2026-12-09T00:37:48+08:00">2026-12-09</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>很多 Zen Cart 站点运行多年、商品与会员数据都沉淀在数据库里，却因为支付网关老旧而无法承接 USDT 付款。Zen Cart USDT收款插件在不推翻原有架构的前提下，为结账页增加一条加密货币支付通道，让老站继续接新客户。</p>
+<h2>Zen Cart 接入 USDT 的现实价值</h2>
+<ul>
+<li><strong>保住历史数据：</strong>不用迁移到新商城系统，商品、会员、订单编号规则继续沿用。</li>
+<li><strong>接通海外客户：</strong>支持 USDT 的买家可以直接完成付款，不再因支付方式不匹配而流失。</li>
+<li><strong>降低对单一网关的依赖：</strong>与现有支付模块并行，可按国家、金额或商品类型分流。</li>
+</ul>
+<h2>插件能做的事</h2>
+<ul>
+<li>在 Zen Cart 结账流程增加 USDT 支付模块，与现有配送、税率规则共存。</li>
+<li>为每个订单生成唯一收款信息，后台按订单号查询链类型、金额与到账状态。</li>
+<li>到账确认后自动更新订单状态，并保留交易记录便于对账与售后。</li>
+<li>支持按订单金额设置最低确认数与超时规则，减少人工值守。</li>
+<li>安装以增量文件为主，不覆盖核心模板；可按你的站点版本做适配。</li>
+</ul>
+<h2>适合哪些商家</h2>
+<p>长期运营的 Zen Cart 外贸站、批发站点、需要稳定订单编号的团队，以及暂时不想做系统迁移、只想先开通 USDT 收款的卖家。</p>
+<h2>实施步骤</h2>
+<ol>
+<li>备份站点程序与数据库，记录当前 Zen Cart 版本、模板与已安装支付模块。</li>
+<li>部署插件文件并在后台启用模块，填写 USDT 收款地址与支持的链。</li>
+<li>用小额订单测试：下单 → 看到支付信息 → 链上转账 → 后台订单状态更新。</li>
+<li>确认对账与通知无误后正式启用，并设置客服处理超时订单的流程。</li>
+</ol>
+<h2>常见问题</h2>
+<p><strong>Q：会不会和现有支付模块冲突？</strong>插件作为独立支付模块接入，与原有网关并存；上线前建议先在测试环境验证。</p>
+<p><strong>Q：支持 TRC20 吗？</strong>可以按你的收款钱包配置常用链，具体支持范围以部署版本为准。</p>
+<p><strong>Q：订单状态能自动改吗？</strong>可以。到账并按规则确认后，订单状态会随之更新，后台仍保留原始记录。</p>
+<h2>获取演示与报价</h2>
+<p>告诉我们 Zen Cart 版本、模板名称、当前支付方式以及希望支持的链，我们可以提供适配评估、演示与授权报价，并协助完成首笔测试订单。</p><p><strong>联系购买方式</strong>：QQ:20489800 微信:business888918</p>
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/testHexo/2026/12/23/" rel="prev" title="OpenCart USDT收款插件｜多店铺多币种的USDT支付网关">
+      <i class="fa fa-chevron-left"></i> OpenCart USDT收款插件｜多店铺多币种的USDT支付网关
+    </a></div>
+      <div class="post-nav-item">
+    <a href="/testHexo/2026/12/21/" rel="next" title="WordPress USDT收款插件｜WordPress/USDT支付网关快速接入方案">
+      WordPress USDT收款插件｜WordPress/USDT支付网关快速接入方案 <i class="fa fa-chevron-right"></i>
+    </a></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">1.</span> <span class="nav-text">Zen Cart 接入 USDT 的现实价值</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">2.</span> <span class="nav-text">插件能做的事</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">3.</span> <span class="nav-text">适合哪些商家</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">4.</span> <span class="nav-text">实施步骤</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">5.</span> <span class="nav-text">常见问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">6.</span> <span class="nav-text">获取演示与报价</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">jack wang</p>
+  <div class="site-description" itemprop="description">这是一款外贸商品采集系统,可以实现采集任意自建站和平台的产品,并且导入到你的自建站/Saas平台</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/testHexo/archives/">
+        
+          <span class="site-state-item-count">6</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">jack wang</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/testHexo/lib/anime.min.js"></script>
+  <script src="/testHexo/lib/velocity/velocity.min.js"></script>
+  <script src="/testHexo/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/testHexo/js/utils.js"></script>
+
+<script src="/testHexo/js/motion.js"></script>
+
+
+<script src="/testHexo/js/schemes/muse.js"></script>
+
+
+<script src="/testHexo/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
